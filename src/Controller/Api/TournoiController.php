@@ -9,11 +9,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/api/tournois')]
 class TournoiController extends AbstractController
 {
     #[Route('', name: 'app_api_tournoi_index', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function index(TournoiRepository $tournoiRepository): JsonResponse
     {
         $tournois = $tournoiRepository->findAll();
@@ -34,6 +36,7 @@ class TournoiController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_api_tournoi_show', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function show(Tournoi $tournoi): JsonResponse
     {
         return $this->json([
@@ -46,6 +49,7 @@ class TournoiController extends AbstractController
     }
 
     #[Route('', name: 'app_api_tournoi_create', methods: ['POST'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function create(Request $request, EntityManagerInterface $em): JsonResponse
     {
         $data = json_decode($request->getContent(), true);
@@ -70,6 +74,7 @@ class TournoiController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_api_tournoi_update', methods: ['PUT'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function update(Tournoi $tournoi, Request $request, EntityManagerInterface $em): JsonResponse
     {
         $data = json_decode($request->getContent(), true);
@@ -96,6 +101,7 @@ class TournoiController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_api_tournoi_delete', methods: ['DELETE'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Tournoi $tournoi, EntityManagerInterface $em): JsonResponse
     {
         $em->remove($tournoi);

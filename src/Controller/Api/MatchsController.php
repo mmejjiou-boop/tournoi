@@ -14,17 +14,20 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/api/matchs')]
 class MatchsController extends AbstractController
 {
     #[Route('', name: 'app_api_match_index', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function index(MatchsRepository $repository): JsonResponse
     {
         return $this->json(array_map([$this, 'normalize'], $repository->findAll()));
     }
 
     #[Route('/{id}', name: 'app_api_match_show', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function show(?Matchs $match): JsonResponse
     {
         if (!$match) {
@@ -35,6 +38,7 @@ class MatchsController extends AbstractController
     }
 
     #[Route('', name: 'app_api_match_create', methods: ['POST'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function create(
         Request $request,
         MatchsManager $manager,
@@ -65,6 +69,7 @@ class MatchsController extends AbstractController
     }
 
     #[Route('/{id}/resultat', name: 'app_api_match_resultat', methods: ['PUT'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function resultat(?Matchs $match, Request $request, MatchsManager $manager): JsonResponse
     {
         if (!$match) {
@@ -87,6 +92,7 @@ class MatchsController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_api_match_delete', methods: ['DELETE'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(?Matchs $match, EntityManagerInterface $em): JsonResponse
     {
         if (!$match) {

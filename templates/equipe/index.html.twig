@@ -27,7 +27,9 @@
                 <td>
                     <a href="{{ path('app_equipe_show', {'id': equipe.id}) }}">show</a>
                     <a href="{{ path('app_equipe_edit', {'id': equipe.id}) }}">edit</a>
-                    <a href="{{ path('app_equipe_delete', {'id': equipe.id}) }}" onclick="return confirm('Are you sure?')">delete</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                     <a href="{{ path('app_equipe_delete', {'id': equipe.id}) }}">delete</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}

@@ -39,7 +39,6 @@
                 <td>
                     {% if not match.termine %}
                         <a href="{{ path('app_match_web_resultat', {'id': match.id}) }}">Saisir le résultat</a>
-                        <a href="{{ path('app_match_web_delete', {'id': match.id}) }}" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce match ?');">delete</a>
                     {% endif %}
                 </td>
             </tr>
