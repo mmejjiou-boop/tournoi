@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Matchs;
+use App\Entity\Equipe;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +17,14 @@ class MatchsRepository extends ServiceEntityRepository
         parent::__construct($registry, Matchs::class);
     }
 
-    //    /**
-    //     * @return Matchs[] Returns an array of Matchs objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('m')
-    //            ->andWhere('m.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('m.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Matchs
-    //    {
-    //        return $this->createQueryBuilder('m')
-    //            ->andWhere('m.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function findConflitsHoraire(Equipe $equipe1, Equipe $equipe2, \DateTimeInterface $dateHeure): array
+    {
+        return $this->createQueryBuilder('m')
+            ->andWhere('m.dateHeure = :dateHeure')
+            ->andWhere('m.equipe1 IN (:equipes) OR m.equipe2 IN (:equipes)')
+            ->setParameter('dateHeure', $dateHeure)
+            ->setParameter('equipes', [$equipe1, $equipe2])
+            ->getQuery()
+            ->getResult();
+    }
 }
