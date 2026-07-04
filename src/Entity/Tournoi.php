@@ -15,6 +15,9 @@ class Tournoi
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    private ?string $nom = null;
+
+    #[ORM\Column(length: 255)]
     private ?string $lieu = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
@@ -68,6 +71,16 @@ class Tournoi
     {
         $this->date_fin = $date_fin;
 
+        return $this;
+    }
+    public function getNom(): ?string
+    {
+        return $this->nom;
+    }
+
+    public function setNom(string $nom): static
+    {
+        $this->nom = $nom;
         return $this;
     }
 }
