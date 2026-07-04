@@ -9,11 +9,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/api/equipes')]
 class EquipeController extends AbstractController
 {
     #[Route('', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function index(EquipeRepository $equipeRepository): JsonResponse
     {
         $equipes = $equipeRepository->findAll();
@@ -22,12 +24,14 @@ class EquipeController extends AbstractController
     }
 
     #[Route('/{id}', methods: ['GET'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function show(Equipe $equipe): JsonResponse
     {
         return $this->json($equipe);
     }
 
     #[Route('', methods: ['POST'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function create(Request $request, EntityManagerInterface $em): JsonResponse
     {
         $data = json_decode($request->getContent(), true);
@@ -51,6 +55,7 @@ class EquipeController extends AbstractController
     }
 
     #[Route('/{id}', methods: ['PUT'])]
+    #[IsGranted('ROLE_ORGANISATEUR')]
     public function update(
         Equipe $equipe,
         Request $request,
@@ -76,6 +81,7 @@ class EquipeController extends AbstractController
     }
 
     #[Route('/{id}', methods: ['DELETE'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Equipe $equipe, EntityManagerInterface $em): JsonResponse
     {
         $em->remove($equipe);

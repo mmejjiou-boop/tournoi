@@ -25,6 +25,7 @@
                 <td>
                     <a href="{{ path('app_tournoi_show', {'id': tournoi.id}) }}">show</a>
                     <a href="{{ path('app_tournoi_edit', {'id': tournoi.id}) }}">edit</a>
+                    <a href="{{ path('app_tournoi_delete', {'id': tournoi.id}) }}" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce tournoi ?');">delete</a>
                 </td>
             </tr>
         {% else %}
@@ -42,4 +43,7 @@
         <br>
         <a href="{{ path('app_match_web_index') }}">voir les matchs</a>
     </div>
+    <div>
+    <a href="{{ path('app_logout') }}">Déconnexion</a>
+</div>
 {% endblock %}
