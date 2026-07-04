@@ -1,102 +1,100 @@
 # Tournoi
 
-Application Symfony pour la gestion d'un tournoi sportif avec gestion des équipes, des tournois, des matchs et de l'authentification des utilisateurs.
+Application Symfony pour la gestion d'un tournoi sportif : équipes, tournois, matchs, résultats, avec authentification et gestion des rôles. Les données sont exposées via une API REST JSON.
 
 ## Fonctionnalités
-
-- Gestion des tournois
-- Gestion des équipes
-- Gestion des matchs
-- Inscription et connexion utilisateur
-- Interface d'administration via Symfony
-- API pour la création et la consultation des matchs
+- Gestion des équipes (CRUD)
+- Gestion des tournois (CRUD)
+- Création de matchs avec règles métier
+- Enregistrement des résultats
+- Authentification et gestion des rôles (ADMIN / ORGANISATEUR)
+- Gestion des utilisateurs (réservée à l'administrateur)
 
 ## Stack technique
-
 - PHP 8.2
 - Symfony 7.4
 - Doctrine ORM
 - Twig
-- PostgreSQL via Docker
-- PHPUnit
+- MAMP (MySQL)
 
 ## Prérequis
-
-- PHP 8.2+
+- PHP 8.2
 - Composer
-- Docker Desktop (si vous souhaitez utiliser la base de données via Docker)
-- Symfony CLI (optionnel mais recommandé)
+- MySQL (MAMP)
 
 ## Installation
 
 1. Cloner le projet :
-   ```bash
+```bash
    git clone <url-du-projet>
    cd tournoi
-   ```
+```
 
 2. Installer les dépendances :
-   ```bash
+```bash
    composer install
-   ```
+```
 
-3. Configurer l'environnement :
-   ```bash
-   cp .env .env.local
-   ```
-
-4. Démarrer la base de données :
-   ```bash
-   docker compose up -d database
-   ```
-
-5. Créer la base de données et exécuter les migrations :
-   ```bash
+3. Configurer l'environnement : créer un fichier `.env.local` avec la connexion à la base MAMP :
+```bash
+DATABASE_URL="mysql://root:root@127.0.0.1:3306/tournoi?serverVersion=8.0&charset=utf8mb4"
+```
+4. Créer la base et exécuter les migrations :
+```bash
    php bin/console doctrine:database:create
    php bin/console doctrine:migrations:migrate
-   ```
+```
 
-6. Charger les fixtures si nécessaire :
-   ```bash
+5. Charger les fixtures :
+```bash
    php bin/console doctrine:fixtures:load
-   ```
+```
 
 ## Lancement
-
-Démarrer l'application localement :
-
 ```bash
 symfony serve
 ```
 
-Ou via PHP :
+## Identifiants de connexion
 
+La connexion se fait par le **nom**. L'API est protégée par HTTP Basic.
+
+| Rôle          | Nom          | Mot de passe |
+|---------------|--------------|--------------|
+| ADMIN         | Admin        | admin123     |
+| ORGANISATEUR  | Organisateur | orga123      |
+
+## Exemples d'appels API
+
+Toutes les routes `/api` nécessitent une authentification (Basic Auth).
+
+Lister les équipes :
 ```bash
-php -S 127.0.0.1:8000 -t public
+curl.exe -u Organisateur:orga123 http://127.0.0.1:8000/api/equipes
 ```
 
-## Tests
-
-Exécuter les tests :
-
+Créer un match :
 ```bash
-php bin/phpunit
+curl.exe -u Organisateur:orga123 -X POST http://127.0.0.1:8000/api/matchs -H "Content-Type: application/json" -d "{\"tournoiId\":1,\"equipe1Id\":3,\"equipe2Id\":5,\"dateHeure\":\"2025-12-01 15:00\"}"
+```
+
+Enregistrer un résultat :
+```bash
+curl.exe -u Organisateur:orga123 -X PUT http://127.0.0.1:8000/api/matchs/7/resultat -H "Content-Type: application/json" -d "{\"scoreEquipe1\":2,\"scoreEquipe2\":1}"
+```
+
+Supprimer une équipe (ADMIN uniquement) :
+```bash
+curl.exe -u Admin:admin123 -X DELETE http://127.0.0.1:8000/api/equipes/1
 ```
 
 ## Structure du projet
-
-- src/Controller : contrôleurs HTTP et API
+- src/Controller/Api : contrôleurs de l'API REST
 - src/Entity : entités Doctrine
+- src/Service : logique métier (MatchsManager)
 - src/Form : formulaires Symfony
 - src/Repository : repositories Doctrine
 - templates/ : vues Twig
-- tests/ : tests PHPUnit
+- src/DataFixtures : jeu de données de test
 
-## Points d'entrée utiles
-
-- Interface web : http://127.0.0.1:8000/
-- API matchs : /api/matchs
-
-## Notes
-
-Ce projet est un exemple de gestion de tournoi avec une architecture Symfony standard et une base de données relationnelle.
+Voir `TODO.md` pour les améliorations envisagées.
