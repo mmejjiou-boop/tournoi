@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Enregistrer le résultat{% endblock %}
+
+{% block body %}
+    <h1>Résultat du match</h1>
+
+    <p>{{ match.equipe1.nom }} contre {{ match.equipe2.nom }} — {{ match.dateHeure|date('Y-m-d H:i') }}</p>
+
+    {% if erreur %}
+        <p style="color: red;">{{ erreur }}</p>
+    {% endif %}
+
+    <form method="post">
+        <p>
+            <label>Score {{ match.equipe1.nom }} :</label>
+            <input type="number" name="scoreEquipe1" min="0">
+        </p>
+        <p>
+            <label>Score {{ match.equipe2.nom }} :</label>
+            <input type="number" name="scoreEquipe2" min="0">
+        </p>
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="{{ path('app_match_web_index') }}">Retour à la liste</a>
+{% endblock %}

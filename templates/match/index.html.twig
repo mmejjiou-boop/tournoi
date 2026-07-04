@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des matchs{% endblock %}
+
+{% block body %}
+    <h1>Liste des matchs</h1>
+
+    <a href="{{ path('app_match_web_new') }}">Créer un match</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Date/Heure</th>
+                <th>Tournoi</th>
+                <th>Équipe 1</th>
+                <th>Équipe 2</th>
+                <th>Score</th>
+                <th>Terminé</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for match in matchs %}
+            <tr>
+                <td>{{ match.id }}</td>
+                <td>{{ match.dateHeure ? match.dateHeure|date('Y-m-d H:i') : '' }}</td>
+                <td>{{ match.tournoi.nom }}</td>
+                <td>{{ match.equipe1.nom }}</td>
+                <td>{{ match.equipe2.nom }}</td>
+                <td>
+                    {% if match.termine %}
+                        {{ match.scoreEquipe1 }} - {{ match.scoreEquipe2 }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ match.termine ? 'Oui' : 'Non' }}</td>
+                <td>
+                    {% if not match.termine %}
+                        <a href="{{ path('app_match_web_resultat', {'id': match.id}) }}">Saisir le résultat</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">Aucun match</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
