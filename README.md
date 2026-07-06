@@ -37,7 +37,7 @@ Application Symfony pour la gestion d'un tournoi sportif : équipes, tournois, m
 
 3. Configurer l'environnement : créer un fichier `.env.local` avec la connexion à la base MAMP :
 ```bash
-DATABASE_URL="mysql://root:root@127.0.0.1:3306/tournoi?serverVersion=8.0&charset=utf8mb4"
+DATABASE_URL="mysql://root:root@127.0.0.1:8889/tournoi?serverVersion=8.0&charset=utf8mb4"
 ```
 4. Créer la base et exécuter les migrations :
 ```bash
